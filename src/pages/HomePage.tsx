@@ -102,7 +102,7 @@ export default function HomePage() {
         <div>
           <span className="eyebrow">WHAT I BRING</span>
           <h2>
-            Frontend depth.<br />
+            Fullstack depth.<br />
             <span className="muted-text">Platform perspective.</span>
           </h2>
         </div>
