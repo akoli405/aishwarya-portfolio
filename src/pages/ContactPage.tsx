@@ -1,9 +1,71 @@
+
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
+
+const contactLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/aishwarya-koli/',
+    icon: Linkedin,
+  },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/akoli405',
+    icon: Github,
+  },
+  {
+    label: 'Email',
+    href: 'mailto:akoli405@gmail.com',
+    icon: Mail,
+  },
+]
+
 export default function ContactPage() {
-  return <div className="container content-page"><SectionHeading eyebrow="HAVE A GOOD OPPORTUNITY?" title="Let's connect." description="I’m always happy to connect with people building thoughtful products and meaningful teams." />
-    <div className="contact-panel"><span className="eyebrow">GET IN TOUCH</span><h2>Have a role, project or idea in mind?</h2><p>Drop me a message. I’d love to hear what you’re working on.</p><a className="button button-primary" href="mailto:">Send an email <ArrowUpRight size={17} /></a></div>
-    <div className="contact-links"><a href="https://linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn <ArrowUpRight size={15} /></a><a href="https://github.com/" target="_blank" rel="noreferrer"><Github size={18} /> GitHub <ArrowUpRight size={15} /></a><a href="mailto:"><Mail size={18} /> Email <ArrowUpRight size={15} /></a></div>
-    <p className="page-note">We’ll replace the placeholder social URLs and email address with your actual professional links.</p>
-  </div>
+  const email = 'akoli405@gmail.com'
+
+  return (
+    <div className="container content-page">
+      <SectionHeading
+        eyebrow="HAVE A GOOD OPPORTUNITY?"
+        title="Let's connect."
+        description="Open to exciting opportunities in React and Drupal tech stack. Let's connect and build something meaningful."
+      />
+
+      <div className="contact-panel">
+        <span className="eyebrow">GET IN TOUCH</span>
+        <h2>Let's discuss your next opportunity.</h2>
+        <p>
+          Whether you're hiring, exploring a collaboration, or simply
+          want to connect, I'd be happy to hear from you.
+        </p>
+
+        <a
+          className="button button-primary"
+          href={`mailto:${email}`}
+        >
+          Send an email <ArrowUpRight size={17} />
+        </a>
+      </div>
+
+      <div className="contact-links">
+        {contactLinks.map(({ label, href, icon: Icon }) => (
+          <a
+            key={label}
+            href={href}
+            target={label === 'Email' ? undefined : '_blank'}
+            rel={label === 'Email' ? undefined : 'noreferrer'}
+          >
+            <Icon size={18} />
+            {label}
+            <ArrowUpRight size={15} />
+          </a>
+        ))}
+      </div>
+
+      <p className="page-note">
+        Open to opportunities, professional networking and meaningful
+        collaborations.
+      </p>
+    </div>
+  )
 }
