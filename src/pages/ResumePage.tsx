@@ -2,28 +2,29 @@
 import { Download, FileText } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 
+
 const resumes = [
   {
     title: 'React Developer | Angular Developer',
     description:
       'Frontend-focused profile highlighting React development and modern web technologies.',
-    file: 'react-developer.pdf',
+    file: 'Aishwarya_Koli_5-6yrs_ReactJs.pdf',
     technologies: ['React.js', 'Angular', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3'],
     label: '01',
   },
   {
     title: 'Drupal Developer',
     description:
-      'Frontend and CMS engineering profile highlighting extensive Drupal experience alongside React and Angular.',
-    file: 'react-drupal-developer.pdf',
-    technologies: ['React.js', 'Drupal 8/9/10', 'PHP', 'Twig', 'JavaScript', 'Angular',],
+      'CMS engineering profile highlighting extensive Drupal experience alongside React and Angular.',
+    file: 'Aishwarya_Koli_8yrs_Drupal.pdf',
+    technologies: ['Drupal 8/9/10', 'PHP', 'Twig', 'React.js', 'JavaScript', 'Angular'],
     label: '02',
   },
   {
     title: 'React + Drupal + Angular | Project Portfolio',
     description:
-      'Frontend engineering profile covering Angular, React and enterprise application development.',
-    file: 'react-angular-developer.pdf',
+      'Comprehensive engineering profile showcasing frontend technologies, CMS expertise and detailed enterprise project experience.',
+    file: 'AishwaryaKoli_8yrs_with Projects.pdf',
     technologies: [
       'React.js',
       'Drupal 8/9/10',
@@ -69,8 +70,8 @@ export default function ResumePage() {
 
             <a
               className="button button-ghost download-button"
-              href={`${import.meta.env.BASE_URL}resumes/${resume.file}`}
-              download
+              href={`${import.meta.env.BASE_URL}resumes/${encodeURIComponent(resume.file)}`}
+              download={resume.file}
             >
               <Download size={16} />
               Download PDF
