@@ -280,3 +280,151 @@
 .ai-highlight-card h3 {
   color: var(--accent-color, #9b8cff);
 }
+
+
+/* Detailed Project Experience */
+
+.detailed-projects {
+  margin-top: 100px;
+  padding-bottom: 60px;
+}
+
+.detailed-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.detailed-project-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.detailed-project-card:hover {
+  border-color: var(--accent);
+}
+
+.detailed-project-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.detailed-project-summary::-webkit-details-marker {
+  display: none;
+}
+
+.detailed-project-summary::marker {
+  display: none;
+  content: '';
+}
+
+.detailed-project-info {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.detailed-project-number {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+  min-width: 25px;
+}
+
+.detailed-project-info h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.detailed-project-tech {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.detailed-project-toggle {
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--accent);
+  transition: transform 0.25s ease;
+}
+
+.detailed-project-card[open] .detailed-project-toggle {
+  transform: rotate(45deg);
+}
+
+.detailed-project-content {
+  padding: 0 28px 30px;
+  border-top: 1px solid var(--border-color);
+}
+
+.detailed-project-content h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 28px 0 14px;
+}
+
+.detailed-project-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.detailed-project-content ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.detailed-project-content li {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  padding-left: 5px;
+  margin-bottom: 9px;
+}
+
+.detailed-project-content li::marker {
+  color: var(--accent);
+}
+
+.detailed-project-features {
+  margin-top: 10px;
+}
+
+.detailed-project-features .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+@media (max-width: 768px) {
+  .detailed-projects {
+    margin-top: 65px;
+  }
+
+  .detailed-project-summary {
+    padding: 20px;
+  }
+
+  .detailed-project-info {
+    gap: 14px;
+  }
+
+  .detailed-project-info h3 {
+    font-size: 16px;
+  }
+
+  .detailed-project-content {
+    padding: 0 20px 24px;
+  }
+}
